@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<h2>Регистрация</h2>
+<form id="registerForm">
+    <input type="text" id="login" placeholder="Логин" required><br>
+    <input type="email" id="email" placeholder="Email" required><br>
+    <input type="password" id="password" placeholder="Пароль" required><br>
+    <button type="submit">Зарегистрироваться</button>
+</form>
+
+<script>
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const data = {
+            login: document.getElementById("login").value,
+            email: document.getElementById("email").value,
+            password: document.getElementById("password").value
+        };
+        const res = await fetch("http://localhost:8080/api/auth/register", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(data)
+        });
+        if (res.ok) {
+            alert("Успешная регистрация!");
+            window.location.href = "login.html";
+        } else {
+            alert("Ошибка регистрации");
+        }
+    });
+</script>
+</body>
+</html>
