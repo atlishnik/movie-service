@@ -19,12 +19,11 @@
 
     <properties>
         <java.version>21</java.version>
-        <jjwt.version>0.12.5</jjwt.version>
+        <jjwt.version>0.12.5</jjwt.version> <!-- Обновил до 0.12.5 -->
         <testcontainers.version>1.20.3</testcontainers.version>
     </properties>
 
     <dependencies>
-
         <!-- === SPRING CORE DEPENDENCIES === -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -36,7 +35,6 @@
             <artifactId>spring-boot-starter-security</artifactId>
         </dependency>
 
-
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
@@ -45,12 +43,6 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
-        </dependency>
-
-        <!-- === SPRING SECURITY === -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-security</artifactId>
         </dependency>
 
         <!-- === JWT AUTH (io.jsonwebtoken 0.12.5) === -->
@@ -107,7 +99,6 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
-
     </dependencies>
 
     <build>
@@ -118,5 +109,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

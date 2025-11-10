@@ -31,6 +31,21 @@ public class MovieServiceImpl implements MovieService {
     }
 
     @Override
+    public List<Movie> getMoviesByCountry(String country) {
+        return movieRepository.findByCountry(country);
+    }
+
+    @Override
+    public List<Movie> getMoviesByGenre(String genreName) {
+        return movieRepository.findByGenresName(genreName);
+    }
+
+    @Override
+    public List<Movie> getMoviesByDirector(String directorName) {
+        return movieRepository.findByDirectorFullNameContainingIgnoreCase(directorName);
+    }
+
+    @Override
     public Movie saveMovie(Movie movie) {
         return movieRepository.save(movie);
     }

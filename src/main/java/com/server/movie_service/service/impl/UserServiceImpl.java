@@ -30,6 +30,20 @@ public class UserServiceImpl implements UserService {
         return userRepository.findByEmail(email);
     }
 
+    // Новый метод для поиска по логину или email
+    public Optional<User> getUserByLoginOrEmail(String loginOrEmail) {
+        return userRepository.findByLoginOrEmail(loginOrEmail);
+    }
+
+    // Проверка существования пользователя
+    public boolean existsByLogin(String login) {
+        return userRepository.existsByLogin(login);
+    }
+
+    public boolean existsByEmail(String email) {
+        return userRepository.existsByEmail(email);
+    }
+
     @Override
     public User saveUser(User user) {
         return userRepository.save(user);

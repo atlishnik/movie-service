@@ -12,18 +12,18 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Builder
 public class User {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "user_id")
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 50)
+    @Column(name = "username", nullable = false, unique = true, length = 50)
     private String login;
 
     @Column(nullable = false, unique = true, length = 100)
     private String email;
 
-    @Column(nullable = false, length = 255)
+    @Column(name = "password_hash", nullable = false, length = 255)
     private String passwordHash;
 
     private String avatarUrl;
@@ -36,5 +36,6 @@ public class User {
     private Role role = Role.USER;
 
     @CreationTimestamp
+    @Column(name = "registration_date")
     private LocalDateTime registrationDate;
 }

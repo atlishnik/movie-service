@@ -1,6 +1,8 @@
 package com.server.movie_service.service.impl;
 
+import com.server.movie_service.config.JwtUtil;
 import com.server.movie_service.dto.AuthRequest;
+import com.server.movie_service.dto.AuthResponse;
 import com.server.movie_service.dto.RegisterRequest;
 import com.server.movie_service.dto.UserDTO;
 import com.server.movie_service.entity.Role;
@@ -11,17 +13,24 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+
 @Service
 @RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtUtil jwtUtil;
 
     @Override
     public UserDTO register(RegisterRequest registerRequest) {
-        if (userRepository.existsByEmail(registerRequest.getEmail())) {
-            throw new RuntimeException("User with this email already exists");
+        // Проверяем существование пользователя
+        if (userRepository.findByEmail(registerRequest.getEmail()).isPresent()) {
+            throw new RuntimeException("Пользователь с таким email уже существует");
+        }
+        if (userRepository.findByLogin(registerRequest.getLogin()).isPresent()) {
+            throw new RuntimeException("Пользователь с таким логином уже существует");
         }
 
         User user = User.builder()
@@ -29,49 +38,48 @@ public class AuthServiceImpl implements AuthService {
                 .email(registerRequest.getEmail())
                 .passwordHash(passwordEncoder.encode(registerRequest.getPassword()))
                 .role(Role.USER)
+                .registrationDate(LocalDateTime.now())
                 .build();
 
-        userRepository.save(user);
+        User savedUser = userRepository.save(user);
 
         return UserDTO.builder()
-                .id(user.getId())
-                .login(user.getLogin())
-                .email(user.getEmail())
-                .role(user.getRole())
-                .avatarUrl(user.getAvatarUrl())
-                .about(user.getAbout())
+                .id(savedUser.getId())
+                .login(savedUser.getLogin())
+                .email(savedUser.getEmail())
+                .role(savedUser.getRole())
+                .avatarUrl(savedUser.getAvatarUrl())
+                .about(savedUser.getAbout())
+                .registrationDate(savedUser.getRegistrationDate())
                 .build();
     }
 
     @Override
-    public UserDTO login(AuthRequest authRequest) {
+    public AuthResponse login(AuthRequest authRequest) {
         String loginOrEmail = authRequest.getLoginOrEmail();
         User user;
 
+        // Пробуем найти по email
         if (loginOrEmail.contains("@")) {
             user = userRepository.findByEmail(loginOrEmail)
-                    .orElseThrow(() -> new RuntimeException("User not found"));
+                    .orElseThrow(() -> new RuntimeException("Пользователь не найден"));
         } else {
+            // Ищем по логину
             user = userRepository.findByLogin(loginOrEmail)
-                    .orElseThrow(() -> new RuntimeException("User not found"));
+                    .orElseThrow(() -> new RuntimeException("Пользователь не найден"));
         }
 
+        // Проверяем пароль
         if (!passwordEncoder.matches(authRequest.getPassword(), user.getPasswordHash())) {
-            throw new RuntimeException("Invalid password");
+            throw new RuntimeException("Неверный пароль");
         }
 
-        return UserDTO.builder()
-                .id(user.getId())
-                .login(user.getLogin())
-                .email(user.getEmail())
-                .role(user.getRole())
-                .avatarUrl(user.getAvatarUrl())
-                .about(user.getAbout())
-                .build();
+        String token = jwtUtil.generateToken(user.getLogin(), user.getRole().name());
+        return new AuthResponse(token);
     }
 
     @Override
     public String logout() {
-        return "Logged out successfully";
+        return "Успешный выход из системы";
     }
 }
