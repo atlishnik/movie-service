@@ -1,4 +1,4 @@
-package com.server.movie_service.config;
+package com.server.movie_service.util;
 
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;

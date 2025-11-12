@@ -1,6 +1,6 @@
 package com.server.movie_service.service.impl;
 
-import com.server.movie_service.config.JwtUtil;
+import com.server.movie_service.util.JwtUtil;
 import com.server.movie_service.dto.AuthRequest;
 import com.server.movie_service.dto.AuthResponse;
 import com.server.movie_service.dto.RegisterRequest;

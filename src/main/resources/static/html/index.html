@@ -1,25 +1,119 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html class="dark" lang="ru">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Фильмы</title>
-    <link rel="stylesheet" href="styles.css" />
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>MovieService - Главная</title>
+
+    <!-- Подключение CSS -->
+    <link href="../css/styles.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;700;900&display=swap"
+          rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <link rel="icon" href="data:,">
 </head>
-<body>
-<header>
-    <h1>Каталог фильмов 🎬</h1>
-    <nav>
-        <a href="login.html">Войти</a>
-        <a href="register.html">Регистрация</a>
-    </nav>
-</header>
 
-<main>
-    <input type="text" id="search" placeholder="Поиск фильмов..." />
-    <div id="movies"></div>
-</main>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="layout-container">
+    <div class="px-4 md:px-10 lg:px-20 xl:px-40 flex flex-1 justify-center py-5">
+        <div class="layout-content-container">
 
-<script src="script.js"></script>
+            <!-- Шапка сайта -->
+            <header>
+                <div>
+                    <div>
+                        <div class="size-6 text-primary">
+                            <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"></path>
+                            </svg>
+                        </div>
+                        <h2>MovieService</h2>
+                    </div>
+                </div>
+
+                <!-- Поиск -->
+                <div class="flex-1 max-w-xs hidden md:flex">
+                    <label>
+                        <div>
+                            <div>
+                                <span class="material-symbols-outlined">search</span>
+                            </div>
+                            <input
+                                    id="searchInput"
+                                    placeholder="Поиск фильмов..."
+                            />
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Кнопки авторизации -->
+                <div>
+                    <button id="registerBtn" class="btn btn-primary">
+                        <span class="truncate">Регистрация</span>
+                    </button>
+                    <button id="loginBtn" class="btn btn-secondary">
+                        <span class="truncate">Войти</span>
+                    </button>
+                    <div id="userAvatar" class="avatar hidden"></div>
+                </div>
+            </header>
+
+            <!-- Основной контент -->
+            <main>
+
+                <!-- Герой-секция -->
+                <div class="container-480:p-4">
+                    <div id="heroSection" class="hero-section">
+                        <div class="hero-overlay"></div>
+                        <div class="hero-content">
+                            <h1 id="heroTitle">Загрузка...</h1>
+                            <h2 id="heroDescription">Загрузка описания...</h2>
+                        </div>
+                        <button id="heroButton" class="btn btn-primary btn-large">
+                            <span class="truncate">Подробнее</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Популярные фильмы -->
+                <section class="movie-section">
+                    <h2>Популярные фильмы</h2>
+                    <div class="movie-scroll-container">
+                        <div id="popularMovies" class="movie-grid">
+                            <!-- Загружается через JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Новые релизы -->
+                <section class="movie-section">
+                    <h2>Новые релизы</h2>
+                    <div class="movie-scroll-container">
+                        <div id="newReleases" class="movie-grid">
+                            <!-- Загружается через JS -->
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Подвал -->
+            <footer class="footer">
+                <div class="footer-content">
+                    <p class="footer-text">© 2024 MovieService. Все права защищены.</p>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">О нас</a>
+                        <a href="#" class="footer-link">Помощь</a>
+                        <a href="#" class="footer-link">Условия использования</a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+</div>
+
+<!-- Подключение JavaScript -->
+<script src="../js/api.js" defer></script>
+<script src="../js/movieService.js" defer></script>
+<script src="../js/app.js" defer></script>
 </body>
 </html>

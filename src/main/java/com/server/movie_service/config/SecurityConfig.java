@@ -1,10 +1,9 @@
 package com.server.movie_service.config;
 
+import com.server.movie_service.util.JwtFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -24,8 +23,26 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authz -> authz
-                        // Разрешаем все запросы к аутентификации и API без аутентификации
-                        .requestMatchers("/", "/favicon.ico", "/error").permitAll()
+                        // Разрешаем ВСЕ статические ресурсы без аутентификации
+                        .requestMatchers(
+                                "/",
+                                "/static/**",
+                                "/index",
+                                "/login",
+                                "/register",
+                                "/movies",
+                                "/profile",
+                                "/movie/**",
+                                "/search",
+                                "/admin",
+                                "/static/**",
+                                "/css/**",
+                                "/js/**",
+                                "/html/**",
+                                "/image/**"
+                        ).permitAll()
+
+                        // API endpoints - разрешаем без аутентификации
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/api/movies/**").permitAll()
                         .requestMatchers("/api/genres/**").permitAll()
@@ -48,10 +65,5 @@ public class SecurityConfig {
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
-    }
-
-    @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration authConfig) throws Exception {
-        return authConfig.getAuthenticationManager();
     }
 }

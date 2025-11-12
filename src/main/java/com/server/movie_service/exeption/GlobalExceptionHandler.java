@@ -1,4 +1,4 @@
-package com.server.movie_service.config;
+package com.server.movie_service.exeption;
 
 import io.jsonwebtoken.JwtException;
 import lombok.extern.slf4j.Slf4j;

@@ -1,4 +1,4 @@
-package com.server.movie_service.config;
+package com.server.movie_service.util;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
