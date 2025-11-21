@@ -2,46 +2,51 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Вход</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieRate | Вход</title>
     <link rel="stylesheet" href="../css/login.css">
+    <link rel="icon" type="image/png" href="../favicon.ico">
 </head>
 <body>
-<div class="auth-container">
-    <h2 class="auth-title">Войти</h2>
-    <form id="loginForm" class="auth-form">
-        <div class="form-group">
-            <input type="text" id="loginOrEmail" class="form-input" placeholder="Email или логин" required>
-        </div>
-        <div class="form-group">
-            <input type="password" id="password" class="form-input" placeholder="Пароль" required>
-        </div>
-        <button type="submit" class="btn btn-primary">Войти</button>
-    </form>
-    <div class="auth-link">
-        Нет аккаунта? <a href="register.html">Зарегистрироваться</a>
-    </div>
-</div>
+<main class="auth-layout">
+    <section class="auth-card">
+        <a class="brand" href="/index">
+            <span class="brand-logo" aria-hidden="true">🎬</span>
+            MovieRate
+        </a>
 
-<script>
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const data = {
-            loginOrEmail: document.getElementById("loginOrEmail").value,
-            password: document.getElementById("password").value
-        };
-        const res = await fetch("http://localhost:8080/api/auth/login", {
-            method: "POST",
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify(data)
-        });
-        if (res.ok) {
-            alert("Успешный вход!");
-            window.location.href = "index.html";
-        } else {
-            alert("Ошибка входа");
-        }
-    });
-</script>
-</body>
+        <h1>Добро пожаловать</h1>
+        <p class="subtitle">Войдите, чтобы продолжить оценивать фильмы и следить за подборками.</p>
+
+        <form id="loginForm" class="auth-form" novalidate>
+            <div class="field">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" name="email" placeholder="example@mail.com" required>
+                <p class="error" data-error="email"></p>
+            </div>
+            <div class="field">
+                <label for="loginPassword">Пароль</label>
+                <input type="password" id="loginPassword" name="password" placeholder="Ваш пароль" required minlength="6">
+                <p class="error" data-error="password"></p>
+            </div>
+            <button type="submit" class="submit">Войти</button>
+        </form>
+
+        <div class="divider">
+            <span>или</span>
+        </div>
+
+        <p class="switch">Нет аккаунта? <a href="/register">Зарегистрируйтесь</a></p>
+
+        <p class="status" id="loginStatus" role="alert"></p>
+    </section>
+</main>
+
+<script src="../js/login.js" defer></script>
 </body>
 </html>
+
+
+
+
+

@@ -2,49 +2,57 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Регистрация</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieRate | Регистрация</title>
     <link rel="stylesheet" href="../css/register.css">
+    <link rel="icon" type="image/png" href="../favicon.ico">
 </head>
 <body>
-<div class="auth-container">
-    <h2 class="auth-title">Регистрация</h2>
-    <form id="registerForm" class="auth-form">
-        <div class="form-group">
-            <input type="text" id="login" class="form-input" placeholder="Логин" required>
-        </div>
-        <div class="form-group">
-            <input type="email" id="email" class="form-input" placeholder="Email" required>
-        </div>
-        <div class="form-group">
-            <input type="password" id="password" class="form-input" placeholder="Пароль" required>
-        </div>
-        <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
-    </form>
-    <div class="auth-link">
-        Уже есть аккаунт? <a href="login.html">Войти</a>
-    </div>
-</div>
+<main class="auth-layout">
+    <section class="auth-card">
+        <a class="brand" href="/index">
+            <span class="brand-logo" aria-hidden="true">🎬</span>
+            MovieRate
+        </a>
 
-<script>
-    document.getElementById("registerForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const data = {
-            login: document.getElementById("login").value,
-            email: document.getElementById("email").value,
-            password: document.getElementById("password").value
-        };
-        const res = await fetch("http://localhost:8080/api/auth/register", {
-            method: "POST",
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify(data)
-        });
-        if (res.ok) {
-            alert("Успешная регистрация!");
-            window.location.href = "login.html";
-        } else {
-            alert("Ошибка регистрации");
-        }
-    });
-</script>
+        <h1>Создайте аккаунт</h1>
+        <p class="subtitle">Присоединяйтесь к сообществу киноманов и делитесь своими впечатлениями.</p>
+
+        <form id="registerForm" class="auth-form" novalidate>
+            <div class="field">
+                <label for="registerName">Имя</label>
+                <input type="text" id="registerName" name="name" placeholder="Ваше имя" required minlength="2">
+                <p class="error" data-error="name"></p>
+            </div>
+            <div class="field">
+                <label for="registerEmail">Email</label>
+                <input type="email" id="registerEmail" name="email" placeholder="example@mail.com" required>
+                <p class="error" data-error="email"></p>
+            </div>
+            <div class="field">
+                <label for="registerPassword">Пароль</label>
+                <input type="password" id="registerPassword" name="password" placeholder="Минимум 6 символов" required minlength="6">
+                <p class="error" data-error="password"></p>
+            </div>
+            <div class="field">
+                <label for="registerConfirm">Повторите пароль</label>
+                <input type="password" id="registerConfirm" name="confirm" placeholder="Повторите пароль" required minlength="6">
+                <p class="error" data-error="confirm"></p>
+            </div>
+            <button type="submit" class="submit">Зарегистрироваться</button>
+        </form>
+
+        <p class="switch">Уже есть аккаунт? <a href="/login">Войдите</a></p>
+
+        <p class="status" id="registerStatus" role="alert"></p>
+    </section>
+</main>
+
+<script src="../js/register.js" defer></script>
 </body>
 </html>
+
+
+
+
+

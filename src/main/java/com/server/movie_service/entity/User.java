@@ -31,6 +31,9 @@ public class User {
     @Column(columnDefinition = "TEXT")
     private String about;
 
+    @Column(name="blocked", nullable = false)
+    private boolean blocked=false;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Role role = Role.USER;
@@ -38,4 +41,9 @@ public class User {
     @CreationTimestamp
     @Column(name = "registration_date")
     private LocalDateTime registrationDate;
+
+    // ИСПРАВЛЕННЫЙ ГЕТТЕР - возвращаем исходное значение
+    public String getAvatarUrl() {
+        return avatarUrl;
+    }
 }

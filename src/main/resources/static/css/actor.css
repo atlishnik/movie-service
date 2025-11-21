@@ -1,0 +1,418 @@
+/* actor.css - в стиле index.css и movie.css */
+
+/* Контейнер страницы актёра */
+.actor-detail-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* Шапка с информацией об актёре */
+.actor-header {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    align-items: start;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.actor-photo-container {
+    position: sticky;
+    top: 2rem;
+}
+
+.actor-photo {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: rgba(30, 41, 59, 0.8);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.actor-photo:hover {
+    transform: scale(1.02);
+}
+
+.actor-info h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: #f8fafc;
+    background: linear-gradient(135deg, #f8fafc, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+}
+
+.actor-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.meta-label {
+    font-weight: 600;
+    color: #22d3ee;
+    min-width: 140px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.meta-label::before {
+    font-size: 1.1rem;
+}
+
+.meta-item:nth-child(1) .meta-label::before {
+    content: '🎂';
+}
+
+.meta-item:nth-child(2) .meta-label::before {
+    content: '🌍';
+}
+
+.meta-value {
+    color: rgba(226, 232, 240, 0.9);
+    font-size: 1rem;
+    flex: 1;
+}
+
+/* Стили для кнопки назад в actor.css */
+.back-button {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    color: #f8fafc;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.back-button:hover {
+    background: rgba(148, 163, 184, 0.2);
+    border-color: rgba(99, 102, 241, 0.6);
+    transform: translateX(-4px);
+}
+
+.back-button::before {
+    content: '←';
+    font-size: 1.1rem;
+}
+
+/* Секция фильмографии */
+.actor-movies-section {
+    margin-top: 3rem;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.actor-movies-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: #f8fafc;
+    position: relative;
+    padding-bottom: 0.75rem;
+}
+
+.actor-movies-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, #22d3ee, #6366f1);
+}
+
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Стили карточек фильмов (аналогично index.css) */
+.movie-card {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.movie-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(99, 102, 241, 0.6);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.movie-poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    background: rgba(15, 23, 42, 0.9);
+}
+
+.movie-body {
+    padding: 1rem;
+    display: grid;
+    gap: 0.6rem;
+    flex-grow: 1;
+}
+
+.movie-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #f8fafc;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.movie-meta {
+    display: flex;
+    justify-content: space-between;
+    color: rgba(148, 163, 184, 0.9);
+    font-size: 0.85rem;
+}
+
+.movie-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(251, 191, 36, 0.18);
+    color: #facc15;
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+/* Состояния загрузки и ошибок */
+.loading, .no-movies, .error {
+    text-align: center;
+    padding: 3rem;
+    font-size: 1.1rem;
+    color: rgba(148, 163, 184, 0.8);
+    grid-column: 1 / -1;
+    background: rgba(30, 41, 59, 0.5);
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.no-movies::before {
+    content: '🎬';
+    display: block;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.error {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+.error::before {
+    content: '⚠️';
+    display: block;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* Кнопка назад */
+.back-button {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    color: #f8fafc;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.back-button:hover {
+    background: rgba(148, 163, 184, 0.2);
+    border-color: rgba(99, 102, 241, 0.6);
+    transform: translateX(-4px);
+}
+
+.back-button::before {
+    content: '←';
+    font-size: 1.1rem;
+}
+
+/* Анимации */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.actor-header {
+    animation: slideInUp 0.6s ease-out;
+}
+
+.actor-movies-section {
+    animation: slideInUp 0.6s ease-out 0.2s both;
+}
+
+.movie-card {
+    animation: slideInUp 0.5s ease-out;
+}
+
+.movie-card:nth-child(odd) {
+    animation-delay: 0.3s;
+}
+
+.movie-card:nth-child(even) {
+    animation-delay: 0.4s;
+}
+
+/* Адаптивность */
+@media (max-width: 968px) {
+    .actor-header {
+        grid-template-columns: 250px 1fr;
+        gap: 2rem;
+        padding: 1.5rem;
+    }
+
+    .actor-photo {
+        height: 350px;
+    }
+
+    .actor-info h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .actor-header {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+    }
+
+    .actor-photo-container {
+        position: static;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .actor-photo {
+        height: 300px;
+    }
+
+    .meta-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        text-align: left;
+    }
+
+    .meta-label {
+        min-width: auto;
+    }
+
+    .movies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 1rem;
+    }
+
+    .actor-detail-container {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .actor-header {
+        padding: 1rem;
+    }
+
+    .actor-movies-section {
+        padding: 1rem;
+    }
+
+    .movies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+
+    .actor-info h1 {
+        font-size: 1.75rem;
+    }
+
+    .meta-label, .meta-value {
+        font-size: 0.9rem;
+    }
+}
+
+/* Дополнительные улучшения */
+.actor-movies-section:empty::before {
+    content: 'Фильмография загружается...';
+    display: block;
+    text-align: center;
+    padding: 3rem;
+    color: rgba(148, 163, 184, 0.7);
+}
+
+/* Эффект свечения для важных элементов */
+.actor-info h1 {
+    text-shadow: 0 2px 10px rgba(34, 211, 238, 0.3);
+}
+
+.meta-label {
+    text-shadow: 0 1px 5px rgba(34, 211, 238, 0.2);
+}
+
+/* Плавные переходы для интерактивных элементов */
+.actor-photo,
+.movie-card,
+.back-button {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Фокус-стили для доступности */
+.back-button:focus,
+.movie-card:focus {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+}

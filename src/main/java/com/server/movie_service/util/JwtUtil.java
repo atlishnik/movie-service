@@ -53,6 +53,9 @@ public class JwtUtil {
                     .build()
                     .parseClaimsJws(token);
             return true;
+        } catch (ExpiredJwtException e) {
+            log.warn("JWT токен истек: {}", e.getMessage());
+            return false;
         } catch (JwtException | IllegalArgumentException e) {
             log.warn("Невалидный JWT токен: {}", e.getMessage());
             return false;
@@ -84,6 +87,41 @@ public class JwtUtil {
         } catch (Exception e) {
             log.error("Ошибка извлечения роли из токена: {}", e.getMessage());
             throw new RuntimeException("Невалидный токен", e);
+        }
+    }
+
+    // Добавляем метод для получения всех claims (полезной нагрузки)
+    public Claims getAllClaimsFromToken(String token) {
+        try {
+            return Jwts.parser()
+                    .setSigningKey(getSigningKey())
+                    .build()
+                    .parseClaimsJws(token)
+                    .getBody();
+        } catch (Exception e) {
+            log.error("Ошибка извлечения claims из токена: {}", e.getMessage());
+            throw new RuntimeException("Невалидный токен", e);
+        }
+    }
+
+    // Добавляем метод для проверки истечения срока действия токена
+    public boolean isTokenExpired(String token) {
+        try {
+            Date expiration = getAllClaimsFromToken(token).getExpiration();
+            return expiration.before(new Date());
+        } catch (Exception e) {
+            log.error("Ошибка проверки срока действия токена: {}", e.getMessage());
+            return true;
+        }
+    }
+
+    // Добавляем метод для получения времени истечения токена
+    public Date getExpirationDateFromToken(String token) {
+        try {
+            return getAllClaimsFromToken(token).getExpiration();
+        } catch (Exception e) {
+            log.error("Ошибка получения времени истечения токена: {}", e.getMessage());
+            return null;
         }
     }
 }

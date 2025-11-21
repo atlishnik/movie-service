@@ -17,4 +17,5 @@ public class UserDTO {
     private String avatarUrl;
     private String about;
     private LocalDateTime registrationDate; // Добавляем это поле
+    private boolean blocked;
 }

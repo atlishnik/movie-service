@@ -9,7 +9,9 @@ import java.util.Optional;
 public interface ReviewService {
     List<Review> getReviewsByMovie(Movie movie);
     List<Review> getReviewsByUser(User user);
+    List<Review> getReviewsByUserEmail(String email); // ДОБАВЬТЕ ЭТОТ МЕТОД
     Review saveReview(Review review);
     void deleteReview(Long id);
     Optional<Review> getUserReviewForMovie(User user, Movie movie);
+    Optional<Review> getReviewById(Long id);
 }

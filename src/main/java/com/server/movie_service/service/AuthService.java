@@ -6,7 +6,7 @@ import com.server.movie_service.dto.AuthResponse;
 import com.server.movie_service.dto.UserDTO;
 
 public interface AuthService {
-    UserDTO register(RegisterRequest registerRequest);
+    AuthResponse register(RegisterRequest registerRequest);
     AuthResponse login(AuthRequest authRequest); // Измените возвращаемый тип!
     String logout();
 }

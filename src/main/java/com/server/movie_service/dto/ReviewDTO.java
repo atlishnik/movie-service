@@ -11,6 +11,7 @@ import java.time.LocalDateTime;
 public class ReviewDTO {
     private Long reviewId;
     private Long userId;
+    private String userLogin; // Добавьте это поле
     private Long movieId;
     private int rating;
     private String reviewText;

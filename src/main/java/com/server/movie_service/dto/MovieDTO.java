@@ -1,11 +1,9 @@
 package com.server.movie_service.dto;
 
-import com.server.movie_service.entity.Actor;
-import com.server.movie_service.entity.Director;
-import com.server.movie_service.entity.Genre;
 import lombok.*;
 
 import java.util.Set;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -20,7 +18,12 @@ public class MovieDTO {
     private String country;
     private Integer duration;
     private Double avgRating;
-    private Director director;
-    private Set<Genre> genres;
-    private Set<Actor> actors;
+    private DirectorDTO director;
+    private Set<GenreDTO> genres;
+    private Set<ActorDTO> actors;
+
+    // Поля для создания/обновления из админки
+    private String directorName;
+    private List<String> genreNames;
+    private List<String> actorNames;
 }

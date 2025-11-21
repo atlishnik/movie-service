@@ -31,6 +31,11 @@ public class PageController {
         return "forward:/html/movies.html";
     }
 
+    @GetMapping("/movie")
+    public String movie() {
+        return "forward:/html/movie.html";
+    }
+
     @GetMapping("/profile")
     public String profile() {
         return "forward:/html/profile.html";
@@ -49,6 +54,22 @@ public class PageController {
     @GetMapping("/admin")
     public String admin() {
         return "forward:/html/admin.html";
+    }
+
+    @GetMapping("/actors")
+    public String actors() {
+        return "forward:/html/actors.html";
+    }
+
+    @GetMapping("/actor")
+    public String actor() {
+        return "forward:/html/actor.html";
+    }
+
+    // Добавим в PageController.java
+    @GetMapping("/catalog")
+    public String catalog() {
+        return "forward:/html/catalog.html";
     }
 
     // Fallback для всех остальных маршрутов - возвращаем index.html

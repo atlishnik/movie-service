@@ -27,6 +27,12 @@ public class ReviewServiceImpl implements ReviewService {
         return reviewRepository.findByUser(user);
     }
 
+    // ДОБАВЬТЕ ЭТУ РЕАЛИЗАЦИЮ
+    @Override
+    public List<Review> getReviewsByUserEmail(String email) {
+        return reviewRepository.findByUserEmail(email);
+    }
+
     @Override
     public Review saveReview(Review review) {
         return reviewRepository.save(review);
@@ -41,5 +47,9 @@ public class ReviewServiceImpl implements ReviewService {
     public Optional<Review> getUserReviewForMovie(User user, Movie movie) {
         return reviewRepository.findByUserAndMovie(user, movie);
     }
-}
 
+    @Override
+    public Optional<Review> getReviewById(Long id) {
+        return reviewRepository.findById(id);
+    }
+}

@@ -13,8 +13,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByLogin(String login);
     Optional<User> findByLoginOrEmail(String login, String email);
 
-    // Новый метод для поиска по логину или email
-    default Optional<User> findByLoginOrEmail(String loginOrEmail) {
+     default Optional<User> findByLoginOrEmail(String loginOrEmail) {
         return findByLogin(loginOrEmail)
                 .or(() -> findByEmail(loginOrEmail));
     }

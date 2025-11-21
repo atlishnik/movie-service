@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Актёр | MovieRate</title>
+  <link rel="stylesheet" href="../css/index.css">
+  <link rel="stylesheet" href="../css/actor.css">
+  <link rel="icon" type="image/png" href="../favicon.ico">
+</head>
+<body>
+<div class="layout">
+  <header class="header">
+    <div class="brand">
+      <a href="index" class="brand-link">
+        <span class="brand-logo" aria-hidden="true">🎬</span>
+        <span class="brand-title">MovieRate</span>
+      </a>
+    </div>
+
+    <!-- ДОБАВЛЕНО: Навигационное меню -->
+    <nav class="header-nav">
+      <a href="/index" class="nav-link">Главная</a>
+      <a href="/actors" class="nav-link">Актёры</a>
+      <a href="/catalog" class="nav-link">Фильмы</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="header-action" data-action="login">Войти</button>
+      <button type="button" class="header-action highlight" data-action="register">Зарегистрироваться</button>
+      <div id="avatarContainer" class="header-avatar hidden"></div>
+      <button type="button" class="header-action hidden" data-action="logout">Выйти</button>
+    </div>
+  </header>
+
+  <!-- остальной контент без изменений -->
+  <main class="content">
+    <div class="actor-detail-container">
+      <div class="actor-header">
+        <div class="actor-photo-container">
+          <img id="actorPhoto" src="/image/actors/default-actor.jpg" alt="Фото актёра" class="actor-photo">
+        </div>
+        <div class="actor-info">
+          <h1 id="actorName">Имя актёра</h1>
+          <div class="actor-meta">
+            <div class="meta-item">
+              <span class="meta-label">Дата рождения:</span>
+              <span id="actorBirthDate" class="meta-value">Не указана</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Страна:</span>
+              <span id="actorCountry" class="meta-value">Не указана</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="actor-movies-section">
+        <h2>Фильмография</h2>
+        <div class="movies-grid" id="actorMoviesGrid">
+          <div class="loading">Загрузка фильмов...</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-columns">
+      <div>
+        <h3>MovieRate</h3>
+        <p>Мы помогаем находить лучшие фильмы по отзывам настоящих зрителей.</p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="/index#popular">Популярное</a></li>
+          <li><a href="/index#new">Новинки</a></li>
+          <li><a href="/actors">Актёры</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Поддержка</h4>
+        <ul>
+          <li><a href="#">Центр помощи</a></li>
+          <li><a href="#">Связаться с нами</a></li>
+          <li><a href="#">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; <span id="year"></span> MovieRate. Все права защищены.</p>
+  </footer>
+</div>
+
+<script src="../js/index.js" defer></script>
+<script src="../js/actor.js" defer></script>
+</body>
+</html>

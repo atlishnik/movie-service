@@ -1,119 +1,142 @@
 <!DOCTYPE html>
-<html class="dark" lang="ru">
+<html lang="ru">
 <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>MovieService - Главная</title>
-
-    <!-- Подключение CSS -->
-    <link href="../css/styles.css" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;700;900&display=swap"
-          rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
-    <link rel="icon" href="data:,">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieRate | Сервис оценки кинофильмов</title>
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="icon" type="image/png" href="../favicon.ico">
 </head>
-
-<body class="bg-background-light dark:bg-background-dark font-display">
-<div class="layout-container">
-    <div class="px-4 md:px-10 lg:px-20 xl:px-40 flex flex-1 justify-center py-5">
-        <div class="layout-content-container">
-
-            <!-- Шапка сайта -->
-            <header>
-                <div>
-                    <div>
-                        <div class="size-6 text-primary">
-                            <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"></path>
-                            </svg>
-                        </div>
-                        <h2>MovieService</h2>
-                    </div>
-                </div>
-
-                <!-- Поиск -->
-                <div class="flex-1 max-w-xs hidden md:flex">
-                    <label>
-                        <div>
-                            <div>
-                                <span class="material-symbols-outlined">search</span>
-                            </div>
-                            <input
-                                    id="searchInput"
-                                    placeholder="Поиск фильмов..."
-                            />
-                        </div>
-                    </label>
-                </div>
-
-                <!-- Кнопки авторизации -->
-                <div>
-                    <button id="registerBtn" class="btn btn-primary">
-                        <span class="truncate">Регистрация</span>
-                    </button>
-                    <button id="loginBtn" class="btn btn-secondary">
-                        <span class="truncate">Войти</span>
-                    </button>
-                    <div id="userAvatar" class="avatar hidden"></div>
-                </div>
-            </header>
-
-            <!-- Основной контент -->
-            <main>
-
-                <!-- Герой-секция -->
-                <div class="container-480:p-4">
-                    <div id="heroSection" class="hero-section">
-                        <div class="hero-overlay"></div>
-                        <div class="hero-content">
-                            <h1 id="heroTitle">Загрузка...</h1>
-                            <h2 id="heroDescription">Загрузка описания...</h2>
-                        </div>
-                        <button id="heroButton" class="btn btn-primary btn-large">
-                            <span class="truncate">Подробнее</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Популярные фильмы -->
-                <section class="movie-section">
-                    <h2>Популярные фильмы</h2>
-                    <div class="movie-scroll-container">
-                        <div id="popularMovies" class="movie-grid">
-                            <!-- Загружается через JS -->
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Новые релизы -->
-                <section class="movie-section">
-                    <h2>Новые релизы</h2>
-                    <div class="movie-scroll-container">
-                        <div id="newReleases" class="movie-grid">
-                            <!-- Загружается через JS -->
-                        </div>
-                    </div>
-                </section>
-            </main>
-
-            <!-- Подвал -->
-            <footer class="footer">
-                <div class="footer-content">
-                    <p class="footer-text">© 2024 MovieService. Все права защищены.</p>
-                    <div class="footer-links">
-                        <a href="#" class="footer-link">О нас</a>
-                        <a href="#" class="footer-link">Помощь</a>
-                        <a href="#" class="footer-link">Условия использования</a>
-                    </div>
-                </div>
-            </footer>
+<body>
+<div class="layout">
+    <header class="header">
+        <div class="brand">
+            <a href="index" class="brand-link">
+                <span class="brand-logo" aria-hidden="true">🎬</span>
+                <span class="brand-title">MovieRate</span>
+            </a>
         </div>
-    </div>
+
+        <!-- ДОБАВЛЕНО: Навигационное меню -->
+        <nav class="header-nav">
+            <a href="/index" class="nav-link">Главная</a>
+            <a href="/actors" class="nav-link">Актёры</a>
+            <a href="/catalog" class="nav-link">Фильмы</a>
+        </nav>
+
+        <div class="header-search-wrapper">
+            <form class="search-bar" id="searchForm">
+                <label for="searchInput" class="sr-only">Поиск фильмов</label>
+                <!-- Обновите плейсхолдер в поисковой строке -->
+                <input id="searchInput" name="query" type="search" placeholder="Название фильма, актёр или режиссёр..." autocomplete="off">
+                <button type="submit">Искать</button>
+            </form>
+            <div id="searchDropdown" class="search-dropdown hidden">
+                <div id="searchResults" class="search-results"></div>
+                <div id="showMoreButton" class="show-more-button hidden">
+                    <a href="#" id="showMoreLink" class="primary">Показать больше</a>
+                </div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button type="button" class="header-action" data-action="login">Войти</button>
+            <button type="button" class="header-action highlight" data-action="register">Зарегистрироваться</button>
+            <div id="avatarContainer" class="header-avatar hidden"></div>
+            <button type="button" class="header-action hidden" data-action="logout">Выйти</button>
+        </div>
+    </header>
+
+    <main class="content">
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Оцените любимый фильм — узнайте мнение друзей</h1>
+                <p>MovieRate — это платформа для киноманов: следите за новыми релизами, делитесь отзывами и формируете персональные подборки.</p>
+                <div class="hero-actions">
+                    <a class="primary" href="register">Начать сейчас</a>
+                    <a class="secondary" href="#popular">Смотреть популярное</a>
+                    <!-- ДОБАВЛЕНО: Кнопка актёров в hero-секции -->
+                    <a class="secondary" href="/actors">Найти актёров</a>
+                </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="ticket"></div>
+                <div class="roll"></div>
+            </div>
+        </section>
+
+        <section class="filters">
+            <h2>Выберите подборку</h2>
+            <div class="filter-buttons">
+                <button type="button" class="filter-button active" data-category="popular">Популярные</button>
+                <button type="button" class="filter-button" data-category="new">Новинки</button>
+                <button type="button" class="filter-button" data-category="top-rated">Лучшие отзывы</button>
+                <button type="button" class="filter-button" data-category="recommended">Персональные рекомендации</button>
+            </div>
+        </section>
+
+        <section class="movie-section" id="popular">
+            <div class="section-header">
+                <h2>Популярные фильмы</h2>
+                <a href="/catalog" class="section-link">Вся подборка</a>
+            </div>
+            <div class="movie-grid" id="popularMovies"></div>
+        </section>
+
+        <section class="movie-section" id="new">
+            <div class="section-header">
+                <h2>Свежие релизы</h2>
+                <a href="/catalog" class="section-link">Смотреть все новинки</a>
+            </div>
+            <div class="movie-grid" id="newMovies"></div>
+        </section>
+
+        <!-- ДОБАВЛЕНО: Новая секция с актёрами -->
+        <section class="movie-section" id="actors-preview">
+            <div class="section-header">
+                <h2>Популярные актёры</h2>
+                <a href="/actors" class="section-link">Все актёры</a>
+            </div>
+            <div class="movie-grid" id="actorsPreview"></div>
+        </section>
+
+        <!-- CTA секция с классом для управления видимостью -->
+        <section id="ctaSection" class="cta">
+            <div class="cta-card">
+                <h2>Создайте свой профиль и начните оценивать</h2>
+                <p>Отмечайте просмотренные фильмы, получайте рекомендации и делитесь отзывами с сообществом.</p>
+                <a class="primary" href="register">Создать аккаунт</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-columns">
+            <div>
+                <h3>MovieRate</h3>
+                <p>Мы помогаем находить лучшие фильмы по отзывам настоящих зрителей.</p>
+            </div>
+            <div>
+                <h4>Разделы</h4>
+                <ul>
+                    <li><a href="#popular">Популярное</a></li>
+                    <li><a href="#new">Новинки</a></li>
+                    <li><a href="/actors">Актёры</a></li> <!-- ОБНОВЛЕНО -->
+                    <li><a href="/catalog">Все фильмы</a></li> <!-- ДОБАВЛЕНО -->
+                </ul>
+            </div>
+            <div>
+                <h4>Поддержка</h4>
+                <ul>
+                    <li><a href="#">Центр помощи</a></li>
+                    <li><a href="#">Связаться с нами</a></li>
+                    <li><a href="#">Политика конфиденциальности</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="footer-copy">&copy; <span id="year"></span> MovieRate. Все права защищены.</p>
+    </footer>
 </div>
 
-<!-- Подключение JavaScript -->
-<script src="../js/api.js" defer></script>
-<script src="../js/movieService.js" defer></script>
-<script src="../js/app.js" defer></script>
+<script src="../js/index.js" defer></script>
 </body>
 </html>

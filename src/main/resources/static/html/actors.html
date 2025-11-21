@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Актёры | MovieRate</title>
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="../css/actors.css">
+    <link rel="icon" type="image/png" href="../favicon.ico">
+</head>
+<body>
+<div class="layout">
+    <header class="header">
+        <div class="brand">
+            <a href="index" class="brand-link">
+                <span class="brand-logo" aria-hidden="true">🎬</span>
+                <span class="brand-title">MovieRate</span>
+            </a>
+        </div>
+
+        <nav class="header-nav">
+            <a href="/index" class="nav-link">Главная</a>
+            <a href="/actors" class="nav-link">Актёры</a>
+            <a href="/catalog" class="nav-link">Фильмы</a>
+        </nav>
+
+        <div class="header-search-wrapper">
+            <form class="search-bar" id="searchForm">
+                <label for="searchInput" class="sr-only">Поиск актёров</label>
+                <input id="searchInput" name="query" type="search" placeholder="Поиск актёров..." autocomplete="off">
+                <button type="submit">Искать</button>
+            </form>
+        </div>
+        <div class="header-actions">
+            <button type="button" class="header-action" data-action="login">Войти</button>
+            <button type="button" class="header-action highlight" data-action="register">Зарегистрироваться</button>
+            <div id="avatarContainer" class="header-avatar hidden"></div>
+            <button type="button" class="header-action hidden" data-action="logout">Выйти</button>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="actors-container">
+            <!-- Боковая панель фильтров -->
+            <aside class="filters-sidebar">
+                <h2>Фильтры</h2>
+
+                <!-- Поиск по имени -->
+                <div class="filter-section">
+                    <h3>Поиск по имени</h3>
+                    <input type="text" id="actorNameFilter" placeholder="Введите имя актёра">
+                </div>
+
+                <!-- Страна -->
+                <div class="filter-section">
+                    <h3>Страна</h3>
+                    <input type="text" id="countryFilter" placeholder="Введите страну">
+                </div>
+
+                <!-- Пол -->
+                <div class="filter-section">
+                    <h3>Пол</h3>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="radio" name="gender" value="" checked>
+                            <span>Любой</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="gender" value="Мужской">
+                            <span>Мужской</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="gender" value="Женский">
+                            <span>Женский</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Возраст -->
+                <div class="filter-section">
+                    <h3>Возраст</h3>
+                    <div class="filter-row">
+                        <input type="number" id="ageFrom" placeholder="От" min="18" max="100">
+                        <input type="number" id="ageTo" placeholder="До" min="18" max="100">
+                    </div>
+                </div>
+
+                <!-- Количество фильмов -->
+                <div class="filter-section">
+                    <h3>Количество фильмов</h3>
+                    <div class="filter-row">
+                        <input type="number" id="moviesFrom" placeholder="От" min="0" max="200">
+                        <input type="number" id="moviesTo" placeholder="До" min="0" max="200">
+                    </div>
+                </div>
+
+                <!-- Сортировка -->
+                <div class="filter-section">
+                    <h3>Сортировка</h3>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="radio" name="sort" value="name_asc" checked>
+                            <span>По имени (А-Я)</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="sort" value="name_desc">
+                            <span>По имени (Я-А)</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="sort" value="age_asc">
+                            <span>По возрасту (младшие)</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="sort" value="age_desc">
+                            <span>По возрасту (старшие)</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="sort" value="movies_desc">
+                            <span>По количеству фильмов</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Кнопки фильтров -->
+                <div class="filter-actions">
+                    <button id="applyFilters" class="primary">Применить</button>
+                    <button id="resetFilters" class="secondary">Сбросить</button>
+                </div>
+            </aside>
+
+            <!-- Основной контент -->
+            <div class="actors-content">
+                <div class="actors-header">
+                    <h1 id="actorsTitle">Все актёры</h1>
+                    <div id="resultsCount" class="results-count"></div>
+                </div>
+
+                <div class="actors-grid" id="actorsGrid">
+                    <!-- Актёры будут загружены здесь -->
+                </div>
+
+                <div id="loadingIndicator" class="loading-indicator hidden">
+                    <p>Загрузка актёров...</p>
+                </div>
+
+                <div id="noResults" class="no-results hidden">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🎭</div>
+                        <h3>Актёры не найдены</h3>
+                        <p>Попробуйте изменить параметры поиска или фильтры</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-columns">
+            <div>
+                <h3>MovieRate</h3>
+                <p>Мы помогаем находить лучшие фильмы по отзывам настоящих зрителей.</p>
+            </div>
+            <div>
+                <h4>Разделы</h4>
+                <ul>
+                    <li><a href="/index#popular">Популярное</a></li>
+                    <li><a href="/index#new">Новинки</a></li>
+                    <li><a href="/actors">Актёры</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Поддержка</h4>
+                <ul>
+                    <li><a href="#">Центр помощи</a></li>
+                    <li><a href="#">Связаться с нами</a></li>
+                    <li><a href="#">Политика конфиденциальности</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="footer-copy">&copy; <span id="year"></span> MovieRate. Все права защищены.</p>
+    </footer>
+</div>
+
+<script src="../js/actors.js" defer></script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 package com.server.movie_service.service.impl;
 
+import com.server.movie_service.dto.GenreDTO;
 import com.server.movie_service.entity.Genre;
 import com.server.movie_service.repository.GenreRepository;
 import com.server.movie_service.service.GenreService;
@@ -47,5 +48,21 @@ public class GenreServiceImpl implements GenreService {
     @Override
     public Optional<Genre> getGenreById(Long id) {
         return genreRepository.findById(id);
+    }
+
+    @Override
+    public GenreDTO convertToDTO(Genre genre) {
+        return GenreDTO.builder()
+                .genreId(genre.getGenreId())
+                .name(genre.getName())
+                .build();
+    }
+
+    @Override
+    public Genre convertToEntity(GenreDTO genreDTO) {
+        return Genre.builder()
+                .genreId(genreDTO.getGenreId())
+                .name(genreDTO.getName())
+                .build();
     }
 }

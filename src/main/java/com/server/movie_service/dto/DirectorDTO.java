@@ -10,7 +10,7 @@ import java.time.LocalDate;
 @Builder
 public class DirectorDTO {
     private Long directorId;
-    private String fullName;
-    private LocalDate birthDate;
+    private String fullName; // измените name на fullName
+    private String birthDate;
     private String country;
 }

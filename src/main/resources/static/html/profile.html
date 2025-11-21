@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieRate | Мой аккаунт</title>
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="../css/profile.css">
+    <link rel="icon" type="image/png" href="../favicon.ico">
+</head>
+<body>
+<div class="layout">
+    <header class="header">
+        <div class="brand">
+            <a href="index" class="brand-link">
+                <span class="brand-logo" aria-hidden="true">🎬</span>
+                <span class="brand-title">MovieRate</span>
+            </a>
+        </div>
+        <div class="header-actions">
+            <div id="avatarContainer" class="header-avatar hidden"></div>
+            <button type="button" class="header-action hidden" data-action="logout">Выйти</button>
+        </div>
+    </header>
+
+    <main class="content">
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Мой аккаунт</h1>
+                <p>Управление профилем, просмотр оцененных фильмов и редактирование данных</p>
+            </div>
+        </section>
+
+        <div class="account-container">
+            <!-- Информация о пользователе -->
+            <section class="account-section">
+                <div class="section-header">
+                    <h2>Информация о профиле</h2>
+                </div>
+                <div class="profile-info-card">
+                    <div class="avatar-section">
+                        <div class="avatar-preview">
+                            <!-- ИСПРАВЛЕННЫЙ ПУТЬ -->
+                            <img id="avatarPreview" src="../image/avatars/default-avatar.png" alt="Аватар">
+                            <label for="avatarUpload" class="avatar-upload-label">
+                                <span>Изменить аватар</span>
+                            </label>
+                            <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                    <div class="profile-form">
+                        <div class="form-group">
+                            <label for="userLogin">Логин:</label>
+                            <input type="text" id="userLogin" placeholder="Введите логин">
+                        </div>
+                        <div class="form-group">
+                            <label for="userEmail">Email:</label>
+                            <input type="email" id="userEmail" placeholder="Введите email" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="currentPassword">Текущий пароль (для изменения пароля):</label>
+                            <input type="password" id="currentPassword" placeholder="Введите текущий пароль">
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">Новый пароль:</label>
+                            <input type="password" id="newPassword" placeholder="Введите новый пароль">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Подтвердите новый пароль:</label>
+                            <input type="password" id="confirmPassword" placeholder="Подтвердите новый пароль">
+                        </div>
+                        <div class="form-actions">
+                            <button id="saveProfileBtn" class="primary">Сохранить изменения</button>
+                            <button id="cancelProfileBtn" class="secondary">Отмена</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Статистика -->
+            <section class="account-section">
+                <div class="section-header">
+                    <h2>Статистика</h2>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-icon">🎬</div>
+                        <div class="stat-label">Оценено фильмов</div>
+                        <div class="stat-value" id="ratedMoviesCount">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-label">Средняя оценка</div>
+                        <div class="stat-value" id="averageRating">—</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Оцененные фильмы -->
+            <section class="account-section">
+                <div class="section-header">
+                    <h2>Оцененные фильмы</h2>
+                    <div id="ratedMoviesInfo" class="section-info"></div>
+                </div>
+                <div class="movie-grid" id="ratedMoviesGrid">
+                    <!-- Оцененные фильмы будут загружены здесь -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-columns">
+            <div>
+                <h3>MovieRate</h3>
+                <p>Мы помогаем находить лучшие фильмы по отзывам настоящих зрителей.</p>
+            </div>
+            <div>
+                <h4>Разделы</h4>
+                <ul>
+                    <li><a href="index">Главная</a></li>
+                    <li><a href="index#popular">Популярное</a></li>
+                    <li><a href="index#new">Новинки</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Поддержка</h4>
+                <ul>
+                    <li><a href="#">Центр помощи</a></li>
+                    <li><a href="#">Связаться с нами</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="footer-copy">&copy; <span id="year"></span> MovieRate. Все права защищены.</p>
+    </footer>
+</div>
+
+<script src="../js/profile.js" defer></script>
+<script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

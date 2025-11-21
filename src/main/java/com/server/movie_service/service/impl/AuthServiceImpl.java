@@ -24,7 +24,7 @@ public class AuthServiceImpl implements AuthService {
     private final JwtUtil jwtUtil;
 
     @Override
-    public UserDTO register(RegisterRequest registerRequest) {
+    public AuthResponse register(RegisterRequest registerRequest) {
         // Проверяем существование пользователя
         if (userRepository.findByEmail(registerRequest.getEmail()).isPresent()) {
             throw new RuntimeException("Пользователь с таким email уже существует");
@@ -39,24 +39,18 @@ public class AuthServiceImpl implements AuthService {
                 .passwordHash(passwordEncoder.encode(registerRequest.getPassword()))
                 .role(Role.USER)
                 .registrationDate(LocalDateTime.now())
+                .blocked(false) // По умолчанию не заблокирован
                 .build();
 
         User savedUser = userRepository.save(user);
+        String token = jwtUtil.generateToken(savedUser.getLogin(), String.valueOf(savedUser.getRole()));
 
-        return UserDTO.builder()
-                .id(savedUser.getId())
-                .login(savedUser.getLogin())
-                .email(savedUser.getEmail())
-                .role(savedUser.getRole())
-                .avatarUrl(savedUser.getAvatarUrl())
-                .about(savedUser.getAbout())
-                .registrationDate(savedUser.getRegistrationDate())
-                .build();
+        return new AuthResponse(token);
     }
 
     @Override
     public AuthResponse login(AuthRequest authRequest) {
-        String loginOrEmail = authRequest.getLoginOrEmail();
+        String loginOrEmail = authRequest.getEmail();
         User user;
 
         // Пробуем найти по email
@@ -67,6 +61,10 @@ public class AuthServiceImpl implements AuthService {
             // Ищем по логину
             user = userRepository.findByLogin(loginOrEmail)
                     .orElseThrow(() -> new RuntimeException("Пользователь не найден"));
+        }
+
+        if (user.isBlocked()) {
+            throw new RuntimeException("Аккаунт заблокирован. Обратитесь к администратору.");
         }
 
         // Проверяем пароль

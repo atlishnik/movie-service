@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | MovieRate</title>
+  <link rel="stylesheet" href="../css/index.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="icon" type="image/png" href="../favicon.ico">
+</head>
+<body>
+<div class="layout">
+  <header class="header">
+    <div class="brand">
+      <a href="index" class="brand-link">
+        <span class="brand-logo" aria-hidden="true">🎬</span>
+        <span class="brand-title">MovieRate Admin</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <div id="adminAvatarContainer" class="header-avatar"></div>
+      <button type="button" class="header-action" data-action="logout">Выйти</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Панель администратора</h1>
+        <p>Управление пользователями, фильмами и контентом платформы</p>
+      </div>
+    </section>
+
+    <section class="admin-stats movie-section">
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <h3>Всего пользователей</h3>
+        <div class="stat-number" id="totalUsers">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🎬</div>
+        <h3>Всего фильмов</h3>
+        <div class="stat-number" id="totalMovies">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📝</div>
+        <h3>Отзывов сегодня</h3>
+        <div class="stat-number" id="reviewsToday">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🔒</div>
+        <h3>Заблокировано</h3>
+        <div class="stat-number" id="blockedUsers">0</div>
+      </div>
+    </section>
+
+    <div class="admin-tabs">
+      <button class="tab-button active" data-tab="users">👥 Пользователи</button>
+      <button class="tab-button" data-tab="movies">🎬 Фильмы</button>
+      <button class="tab-button" data-tab="genres">🏷️ Жанры</button>
+      <button class="tab-button" data-tab="logs">📊 Логи</button>
+      <!-- В admin.html в разделе вкладок добавьте: -->
+      <button class="tab-button" data-tab="actors">🎭 Актёры</button>
+    </div>
+
+    <!-- Вкладка пользователей -->
+    <section class="admin-section active" id="users-tab">
+      <div class="section-header">
+        <h2>Управление пользователями</h2>
+        <div class="section-actions">
+          <div class="search-box">
+            <input type="text" id="userSearch" placeholder="Поиск по логину или email...">
+            <button class="search-btn" onclick="searchUsers()">🔍</button>
+          </div>
+          <button class="refresh-btn" onclick="loadAdminData()">🔄</button>
+        </div>
+      </div>
+
+      <div class="admin-table-container">
+        <table class="admin-table" id="usersTable">
+          <thead>
+          <tr>
+            <th>ID</th>
+            <th>Логин</th>
+            <th>Email</th>
+            <th>Роль</th>
+            <th>Дата регистрации</th>
+            <th>Статус</th>
+            <th>Действия</th>
+          </tr>
+          </thead>
+          <tbody id="usersTableBody">
+          <!-- Данные будут загружены через JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Вкладка фильмов -->
+    <section class="admin-section" id="movies-tab">
+      <div class="section-header">
+        <h2>Управление фильмами</h2>
+        <button class="action-button primary" onclick="showAddMovieModal()">+ Добавить фильм</button>
+      </div>
+      <div class="movies-grid" id="moviesGrid">
+        <!-- Фильмы будут загружены здесь -->
+      </div>
+    </section>
+
+    <!-- Вкладка жанров -->
+    <section class="admin-section" id="genres-tab">
+      <div class="section-header">
+        <h2>Управление жанрами</h2>
+        <button class="action-button primary" onclick="showAddGenreModal()">+ Добавить жанр</button>
+      </div>
+      <div class="genres-grid" id="genresGrid">
+        <!-- Жанры будут загружены здесь -->
+      </div>
+    </section>
+
+    <!-- В разделе секций добавьте: -->
+    <section class="admin-section" id="actors-tab">
+      <div class="section-header">
+        <h2>Управление актёрами</h2>
+        <button class="action-button primary" onclick="showAddActorModal()">+ Добавить актёра</button>
+      </div>
+      <div class="actors-grid" id="actorsGrid">
+        <!-- Актёры будут загружены здесь -->
+      </div>
+    </section>
+
+    <!-- Добавьте модальное окно для добавления актёра -->
+    <div id="addActorModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Добавить актёра</h3>
+          <span class="close" onclick="closeModal('addActorModal')">&times;</span>
+        </div>
+        <div class="modal-body">
+          <form id="actorForm">
+            <div class="form-group">
+              <label>ФИО актёра:</label>
+              <input type="text" id="actorFullName" required>
+            </div>
+            <div class="form-group">
+              <label>Дата рождения:</label>
+              <input type="date" id="actorBirthDate">
+            </div>
+            <div class="form-group">
+              <label>Страна:</label>
+              <input type="text" id="actorCountry">
+            </div>
+            <div class="form-group">
+              <label>URL фото:</label>
+              <input type="text" id="actorPhotoUrl" placeholder="https://example.com/photo.jpg или имя файла">
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="action-button secondary" onclick="closeModal('addActorModal')">Отмена</button>
+          <button class="action-button primary" onclick="addNewActor()">Добавить</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Вкладка логов -->
+    <section class="admin-section" id="logs-tab">
+      <div class="section-header">
+        <h2>Системные логи</h2>
+        <button class="action-button" onclick="refreshLogs()">🔄 Обновить</button>
+      </div>
+      <div class="logs-container">
+        <div class="logs-header">
+          <div class="log-filters">
+            <select id="logLevel">
+              <option value="all">Все уровни</option>
+              <option value="INFO">INFO</option>
+              <option value="WARN">WARN</option>
+              <option value="ERROR">ERROR</option>
+            </select>
+            <input type="date" id="logDate">
+          </div>
+        </div>
+        <div class="logs-content" id="logsContent">
+          <!-- Логи будут загружены здесь -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-columns">
+      <div>
+        <h3>MovieRate Admin</h3>
+        <p>Панель управления платформой MovieRate</p>
+      </div>
+      <div>
+        <h4>Управление</h4>
+        <ul>
+          <li><a href="#" data-tab="users">Пользователи</a></li>
+          <li><a href="#" data-tab="movies">Фильмы</a></li>
+          <li><a href="#" data-tab="genres">Жанры</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Информация</h4>
+        <ul>
+          <li><a href="#" data-tab="logs">Логи</a></li>
+          <li><a href="index">На главную</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; <span id="year"></span> MovieRate. Все права защищены.</p>
+  </footer>
+</div>
+
+<!-- Модальное окно добавления/редактирования фильма -->
+<div id="addMovieModal" class="modal">
+  <div class="modal-content wide-modal">
+    <div class="modal-header">
+      <h3>Добавить фильм</h3>
+      <span class="close" onclick="closeModal('addMovieModal')">&times;</span>
+    </div>
+    <div class="modal-body">
+      <form id="movieForm" enctype="multipart/form-data">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Название фильма:</label>
+            <input type="text" id="movieTitle" required>
+          </div>
+          <div class="form-group">
+            <label>Год выпуска:</label>
+            <input type="number" id="movieYear" min="1900" max="2030">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Продолжительность (мин):</label>
+            <input type="number" id="movieDuration">
+          </div>
+          <div class="form-group">
+            <label>Страны (через запятую):</label>
+            <input type="text" id="movieCountries" placeholder="Например: США, Великобритания, Франция">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Описание:</label>
+          <textarea id="movieDescription" rows="4" placeholder="Краткое описание фильма..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Постер фильма:</label>
+            <div class="file-upload-container">
+              <input type="file" id="moviePosterFile" accept="image/*" class="file-input">
+              <label for="moviePosterFile" class="file-upload-label">
+                <span class="file-upload-icon">📁</span>
+                <span class="file-upload-text">Выберите файл</span>
+              </label>
+              <div id="posterPreview" class="poster-preview"></div>
+            </div>
+            <small style="color: rgba(226, 232, 240, 0.6); font-size: 0.85rem; margin-top: 0.25rem; display: block;">
+              Поддерживаемые форматы: JPG, PNG, WEBP. Макс. размер: 5MB
+            </small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Режиссёр:</label>
+          <input type="text" id="movieDirector" placeholder="Введите имя режиссёра">
+          <small style="color: rgba(226, 232, 240, 0.6); font-size: 0.85rem; margin-top: 0.25rem; display: block;">
+            Если режиссёра нет в базе, он будет создан автоматически
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Жанры (через запятую):</label>
+          <input type="text" id="movieGenres" placeholder="Например: Драма, Комедия, Боевик">
+          <small style="color: rgba(226, 232, 240, 0.6); font-size: 0.85rem; margin-top: 0.25rem; display: block;">
+            Если жанра нет в базе, он будет создан автоматически
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Актёры (через запятую):</label>
+          <textarea id="movieActors" rows="3" placeholder="Введите имена актёров через запятую"></textarea>
+          <small style="color: rgba(226, 232, 240, 0.6); font-size: 0.85rem; margin-top: 0.25rem; display: block;">
+            Если актёра нет в базе, он будет создан автоматически
+          </small>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="action-button secondary" onclick="closeModal('addMovieModal')">Отмена</button>
+      <button class="action-button primary" onclick="addNewMovie()">Добавить</button>
+    </div>
+  </div>
+</div>
+
+<div id="addGenreModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Добавить жанр</h3>
+      <span class="close" onclick="closeModal('addGenreModal')">&times;</span>
+    </div>
+    <div class="modal-body">
+      <form id="genreForm">
+        <div class="form-group">
+          <label>Название жанра:</label>
+          <input type="text" id="genreName" required>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="action-button secondary" onclick="closeModal('addGenreModal')">Отмена</button>
+      <button class="action-button primary" onclick="addNewGenre()">Добавить</button>
+    </div>
+  </div>
+</div>
+
+<div id="editGenreModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Редактировать жанр</h3>
+      <span class="close" onclick="closeModal('editGenreModal')">&times;</span>
+    </div>
+    <div class="modal-body">
+      <form id="editGenreForm">
+        <input type="hidden" id="editGenreId">
+        <div class="form-group">
+          <label>Название жанра:</label>
+          <input type="text" id="editGenreName" required>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="action-button secondary" onclick="closeModal('editGenreModal')">Отмена</button>
+      <button class="action-button primary" onclick="updateGenre()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+
+
+<div id="editUserModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Редактировать пользователя</h3>
+      <span class="close" onclick="closeModal('editUserModal')">&times;</span>
+    </div>
+    <div class="modal-body">
+      <form id="userForm">
+        <input type="hidden" id="editUserId">
+        <div class="form-group">
+          <label>Логин:</label>
+          <input type="text" id="editUserLogin" required>
+        </div>
+        <div class="form-group">
+          <label>Email:</label>
+          <input type="email" id="editUserEmail" required>
+        </div>
+        <div class="form-group">
+          <label>Роль:</label>
+          <select id="editUserRole">
+            <option value="USER">Пользователь</option>
+            <option value="ADMIN">Администратор</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>О себе:</label>
+          <textarea id="editUserAbout" rows="3"></textarea>
+        </div>
+        <div class="form-checkbox">
+          <input type="checkbox" id="editUserBlocked">
+          <label for="editUserBlocked">Заблокировать пользователя</label>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="action-button secondary" onclick="closeModal('editUserModal')">Отмена</button>
+      <button class="action-button primary" onclick="saveUserChanges()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/admin.js" defer></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // Обработчики для навигации через футер
+  document.querySelectorAll('[data-tab]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const tabName = link.getAttribute('data-tab');
+      const tabButton = document.querySelector(`[data-tab="${tabName}"]`);
+      if (tabButton && tabButton.classList.contains('tab-button')) {
+        tabButton.click();
+      }
+    });
+  });
+</script>
+</body>
+</html>

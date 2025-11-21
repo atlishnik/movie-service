@@ -1,5 +1,6 @@
 package com.server.movie_service.service.impl;
 
+import com.server.movie_service.dto.IconDTO;
 import com.server.movie_service.entity.User;
 import com.server.movie_service.repository.UserRepository;
 import com.server.movie_service.service.UserService;
@@ -16,11 +17,6 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
 
     @Override
-    public List<User> getAllUsers() {
-        return userRepository.findAll();
-    }
-
-    @Override
     public Optional<User> getUserById(Long id) {
         return userRepository.findById(id);
     }
@@ -30,10 +26,29 @@ public class UserServiceImpl implements UserService {
         return userRepository.findByEmail(email);
     }
 
-    // Новый метод для поиска по логину или email
+    @Override
     public Optional<User> getUserByLoginOrEmail(String loginOrEmail) {
         return userRepository.findByLoginOrEmail(loginOrEmail);
     }
+
+    @Override
+    public IconDTO getUserIcon(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
+
+        // Если аватар не установлен, используем дефолтный
+        String avatarUrl = user.getAvatarUrl();
+        if (avatarUrl == null || avatarUrl.trim().isEmpty()) {
+            avatarUrl = "/image/default-avatar.png";
+        }
+
+        return IconDTO.builder()
+                .login(user.getLogin())
+                .avatarUrl(avatarUrl)
+                .build();
+    }
+
+
 
     // Проверка существования пользователя
     public boolean existsByLogin(String login) {
